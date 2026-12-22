@@ -427,7 +427,7 @@ export default function Home() {
               </a>
             </div>
             <nav className="wearact-links" aria-label="WearAct项目资源">
-              <a href="https://taobaotmall-algorithmproducts.github.io/WearAct/" target="_blank" rel="noreferrer">项目主页 ↗</a>
+              <a href="https://taobaotmall-algorithmproducts.github.io/wearact/" target="_blank" rel="noreferrer">项目主页 ↗</a>
               <a href="https://github.com/TaobaoTmall-AlgorithmProducts/WearAct" target="_blank" rel="noreferrer">开源代码 ↗</a>
               <a href="https://huggingface.co/TaobaoTmall-AlgorithmProducts/WearAct-480p" target="_blank" rel="noreferrer">模型权重 ↗</a>
               <a href="https://huggingface.co/datasets/TaobaoTmall-AlgorithmProducts/WearAct-Bench" target="_blank" rel="noreferrer">WearAct-Bench ↗</a>
@@ -443,10 +443,6 @@ export default function Home() {
               <article><small>02 · GARMENT INTERACTION</small><h4>无提示服饰交互</h4><p>根据动作与目标服饰结构执行开衣、戴帽等交互，同时抑制服装不支持的动作响应。</p></article>
               <article><small>03 · LONG-HORIZON CONSISTENCY</small><h4>长时稳定与细节保真</h4><p>通过渐进式流式蒸馏、WearAlign 与事件引导强化学习，兼顾服饰纹理、人物身份和交互质量。</p></article>
             </div>
-            <figure className="wearact-results">
-              <a href="/assets/wearact-teaser.jpg" target="_blank" rel="noreferrer" aria-label="查看WearAct服饰交互与长时一致性原图"><img src="/assets/wearact-teaser.jpg" width="2200" height="1482" loading="lazy" decoding="async" alt="WearAct开外套、戴帽子的服饰交互，以及接近三分钟视频中的一致性展示" /></a>
-              <figcaption>服饰交互与长时一致性 · 官方论文效果图，点击查看原图。</figcaption>
-            </figure>
           </article>
           <details className="related-video-research">
             <summary>相关研究 · Tunnel Try-on / iTryOn / TryOnCrafter / FashionChameleon</summary>

@@ -412,13 +412,11 @@ figure { margin: 0; }
 .wearact-report span { color: var(--orange); font-size: 12px; margin-top: auto; }
 .wearact-links { display: flex; flex-wrap: wrap; gap: 12px 28px; padding: 18px 0; font-size: 12px; color: var(--orange); }
 .wearact-demo video { width: 100%; aspect-ratio: 16/9; object-fit: contain; background: #111; border: 1px solid var(--line); }
-.wearact-demo figcaption, .wearact-results figcaption { margin-top: 10px; color: var(--muted); font: 11px/1.7 ui-monospace, monospace; }
+.wearact-demo figcaption { margin-top: 10px; color: var(--muted); font: 11px/1.7 ui-monospace, monospace; }
 .wearact-capabilities { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 24px; border: 1px solid var(--line); }
 .wearact-capabilities article { padding: 22px; border-right: 1px solid var(--line); }
 .wearact-capabilities article:last-child { border-right: 0; }
 .wearact-capabilities h4 { margin: 12px 0 10px; font-size: 19px; }
-.wearact-results { margin-top: 24px; }
-.wearact-results img { width: 100%; height: auto; border: 1px solid var(--line); }
 .related-video-research { margin-top: 28px; border-top: 1px solid var(--line); }
 .related-video-research > summary { cursor: pointer; padding: 18px 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
 .related-video-research > summary:hover { color: var(--orange); }

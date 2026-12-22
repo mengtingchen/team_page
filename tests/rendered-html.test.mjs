@@ -88,7 +88,7 @@ test("server-renders the Chinese technical homepage", async () => {
   assert.match(video, /<details class="related-video-research">/);
   assert.ok(video.indexOf('class="wearact-feature"') < video.indexOf('class="related-video-research"'));
   assert.match(rows[0], /<time>2027<\/time>/);
-  for (const asset of ["wearact-teaser.jpg", "wearact-demo-poster.jpg"]) {
+  for (const asset of ["wearact-demo-poster.jpg"]) {
     await access(new URL(`../public/assets/${asset}`, import.meta.url));
   }
   assert.doesNotMatch(html, /\[UR\]/);

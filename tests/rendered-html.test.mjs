@@ -88,7 +88,7 @@ test("server-renders the Chinese technical homepage", async () => {
   assert.match(video, /<details class="related-video-research">/);
   assert.ok(video.indexOf('class="wearact-feature"') < video.indexOf('class="related-video-research"'));
   assert.match(rows[0], /<time>2027<\/time>/);
-  for (const asset of ["wearact-demo-poster.jpg"]) {
+  for (const asset of ["wearact-demo-poster.jpg", "wearact-real-users-poster.jpg"]) {
     await access(new URL(`../public/assets/${asset}`, import.meta.url));
   }
   assert.doesNotMatch(html, /\[UR\]/);
@@ -248,7 +248,7 @@ test("ships the research figures and playable local videos", async () => {
   assert.match(css, /@media \(max-width:\s*900px\)[\s\S]{0,500}\.business-grid \{\s*grid-template-columns:\s*1fr/);
   assert.match(css, /\.business-highlights p \{[^}]*font-size:\s*12px/s);
   assert.match(css, /\.video-paper-summary \{[^}]*font-size:\s*11\.5px/s);
-  assert.equal((page.match(/<video/g) ?? []).length, 5);
+  assert.equal((page.match(/<video/g) ?? []).length, 6);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
 
   await Promise.all([

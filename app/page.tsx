@@ -432,12 +432,20 @@ export default function Home() {
               <a href="https://huggingface.co/TaobaoTmall-AlgorithmProducts/WearAct-480p" target="_blank" rel="noreferrer">模型权重 ↗</a>
               <a href="https://huggingface.co/datasets/TaobaoTmall-AlgorithmProducts/WearAct-Bench" target="_blank" rel="noreferrer">WearAct-Bench ↗</a>
             </nav>
+            <div className="wearact-video-grid">
             <figure className="wearact-demo">
               <video controls playsInline preload="none" poster="/assets/wearact-demo-poster.jpg" aria-label="WearAct官方实时视频试穿演示">
                 <source src="https://cloud.video.taobao.com/vod/zD0meZJxgwTHWgPpupCG3a3TIloDnlDR0GSe9uEDrJs.mp4" type="video/mp4" />
               </video>
               <figcaption>WearAct 官方演示 · 连续动作中的多服饰试穿与人物外观保持。</figcaption>
             </figure>
+            <figure className="wearact-demo">
+              <video controls playsInline preload="none" poster="/assets/wearact-real-users-poster.jpg" aria-label="WearAct真实用户案例合集13组">
+                <source src="https://github.com/mengtingchen/team_page/releases/download/wearact-media/wearact-real-users-13.mp4" type="video/mp4" />
+              </video>
+              <figcaption>真实用户案例合集 · 13 组用户的实际试穿效果。</figcaption>
+            </figure>
+            </div>
             <div className="wearact-capabilities">
               <article><small>01 · CAUSAL STREAMING</small><h4>实时流式生成</h4><p>以分块因果推理持续输出视频，支持实时摄像头试穿和在线换装。</p></article>
               <article><small>02 · GARMENT INTERACTION</small><h4>无提示服饰交互</h4><p>根据动作与目标服饰结构执行开衣、戴帽等交互，同时抑制服装不支持的动作响应。</p></article>

@@ -68,22 +68,29 @@ test("server-renders the Chinese technical homepage", async () => {
   assert.match(html, /ExpertVerse: A General-Purpose Benchmark for Expert-Level Reasoning in Knowledge-Intensive Visual Synthesis/);
   assert.match(html, /ICML 2026/);
   const publications = html.match(/<ol class="publication-list">([\s\S]*?)<\/ol>/)?.[1] ?? "";
-  assert.equal((publications.match(/Under Review/g) ?? []).length, 3, "CheckDistill, Representation Guidance and ExpertVerse are under review");
+  assert.equal((publications.match(/Under Review/g) ?? []).length, 2, "Representation Guidance and ExpertVerse are under review");
   assert.equal((publications.match(/NeurIPS 2026/g) ?? []).length, 3);
-  assert.equal((publications.match(/<li\b/g) ?? []).length, 24);
+  assert.equal((publications.match(/<li\b/g) ?? []).length, 25);
   const rows = publications.match(/<li\b[^>]*>[\s\S]*?<\/li>/g) ?? [];
   for (const arxiv of ["2605.07915", "2605.15824", "2605.06376"]) {
     const row = rows.find((entry) => entry.includes(`https://arxiv.org/abs/${arxiv}`)) ?? "";
     assert.doesNotMatch(row, /class="publication-accepted"/);
     assert.match(row, /<span>NeurIPS 2026<\/span>/);
   }
-  for (const [arxiv, venue] of [["2610.26740", "Under Review"], ["2610.20603", "REPORT"], ["2610.12978", "Under Review"]]) {
+  for (const [arxiv, venue] of [["2610.26740", "ICLR 2027"], ["2612.13700", "REPORT"], ["2610.20603", "REPORT"], ["2610.12978", "Under Review"]]) {
     const row = rows.find((entry) => entry.includes(`https://arxiv.org/abs/${arxiv}`)) ?? "";
     assert.ok(row.includes(`<span>${venue}</span>`));
   }
   const video = html.match(/<section[^>]*id="video"[\s\S]*?<\/section>/)?.[0] ?? "";
   assert.doesNotMatch(video, /Under Review/);
   assert.match(video, /NeurIPS 2026/);
+  assert.match(video, /WearAct: Streaming, High-Quality and Interactive Video Virtual Try-On/);
+  assert.match(video, /<details class="related-video-research">/);
+  assert.ok(video.indexOf('class="wearact-feature"') < video.indexOf('class="related-video-research"'));
+  assert.match(rows[0], /<time>2027<\/time>/);
+  for (const asset of ["wearact-teaser.jpg", "wearact-demo-poster.jpg"]) {
+    await access(new URL(`../public/assets/${asset}`, import.meta.url));
+  }
   assert.doesNotMatch(html, /\[UR\]/);
   assert.match(html, /REPORT/);
   assert.match(html, /与我们一起，<br\s*\/?>(?:<!-- -->)?打造下一代电商 AI/);
@@ -241,7 +248,7 @@ test("ships the research figures and playable local videos", async () => {
   assert.match(css, /@media \(max-width:\s*900px\)[\s\S]{0,500}\.business-grid \{\s*grid-template-columns:\s*1fr/);
   assert.match(css, /\.business-highlights p \{[^}]*font-size:\s*12px/s);
   assert.match(css, /\.video-paper-summary \{[^}]*font-size:\s*11\.5px/s);
-  assert.equal((page.match(/<video/g) ?? []).length, 4);
+  assert.equal((page.match(/<video/g) ?? []).length, 5);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
 
   await Promise.all([

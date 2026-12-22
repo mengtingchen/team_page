@@ -2,7 +2,7 @@ const sections = [
   ["01", "淘宝业务场景", "从技术到消费体验", "business"],
   ["02", "商用试穿算法", "Tstars-Tryon 1.0", "tryon"],
   ["03", "高效图像模型", "训练 · 数据 · 评测", "image-model"],
-  ["04", "实时交互视频", "二维生成到交互式 4D", "video"],
+  ["04", "实时交互视频", "WearAct · 流式交互试穿", "video"],
   ["05", "电商主图生成", "CommerceGen-Studio", "commercegen"],
   ["06", "团队学术论文", "Publications", "publications"],
 ];
@@ -187,7 +187,8 @@ const recentPreprints = [
 ];
 
 const academicPublications = [
-  { year: "2026", venue: "Under Review", title: "CheckDistill: Adaptive Checklist Distillation for Efficient Distributional Reward Modeling in Image Editing", url: "https://arxiv.org/abs/2610.26740" },
+  { year: "2027", venue: "ICLR 2027", title: "CheckDistill: Adaptive Checklist Distillation for Efficient Distributional Reward Modeling in Image Editing", url: "https://arxiv.org/abs/2610.26740" },
+  { year: "2026", venue: "REPORT", title: "WearAct: Streaming, High-Quality and Interactive Video Virtual Try-On", url: "https://arxiv.org/abs/2612.13700" },
   ...recentPreprints,
   { year: "2026", venue: "NeurIPS 2026", title: "What Matters for Diffusion-Friendly Latent Manifold? Prior-Aligned Autoencoders for Latent Diffusion", url: "https://arxiv.org/abs/2605.07915" },
   { year: "2026", venue: "NeurIPS 2026", title: "FashionChameleon: Towards Real-Time and Interactive Human-Garment Video Customization", url: "https://arxiv.org/abs/2605.15824" },
@@ -411,7 +412,44 @@ export default function Home() {
         </section>
 
         <section className="report-section video-research" id="video">
-          <SectionTitle number="04" title="实时交互视频" subtitle="二维生成到交互式 4D" />
+          <SectionTitle number="04" title="实时交互视频" subtitle="WearAct · 流式交互试穿" />
+          <article className="wearact-feature" aria-labelledby="wearact-title">
+            <div className="wearact-intro">
+              <div>
+                <p className="kicker">WEARACT · STREAMING INTERACTIVE TRY-ON</p>
+                <h3 id="wearact-title">让虚拟服饰，实时回应你的动作</h3>
+                <p>WearAct 将视频试穿从外观替换推进到人与服饰的交互：通过因果流式生成，让开外套、戴帽子等动作自然作用于虚拟服装，并保持长时视频中的人物身份与服饰细节。</p>
+              </div>
+              <a className="wearact-report" href="https://arxiv.org/abs/2612.13700" target="_blank" rel="noreferrer">
+                <small>REPORT · 2026</small>
+                <strong>WearAct: Streaming, High-Quality and Interactive Video Virtual Try-On</strong>
+                <span>阅读论文 ↗</span>
+              </a>
+            </div>
+            <nav className="wearact-links" aria-label="WearAct项目资源">
+              <a href="https://taobaotmall-algorithmproducts.github.io/WearAct/" target="_blank" rel="noreferrer">项目主页 ↗</a>
+              <a href="https://github.com/TaobaoTmall-AlgorithmProducts/WearAct" target="_blank" rel="noreferrer">开源代码 ↗</a>
+              <a href="https://huggingface.co/TaobaoTmall-AlgorithmProducts/WearAct-480p" target="_blank" rel="noreferrer">模型权重 ↗</a>
+              <a href="https://huggingface.co/datasets/TaobaoTmall-AlgorithmProducts/WearAct-Bench" target="_blank" rel="noreferrer">WearAct-Bench ↗</a>
+            </nav>
+            <figure className="wearact-demo">
+              <video controls playsInline preload="none" poster="/assets/wearact-demo-poster.jpg" aria-label="WearAct官方实时视频试穿演示">
+                <source src="https://cloud.video.taobao.com/vod/zD0meZJxgwTHWgPpupCG3a3TIloDnlDR0GSe9uEDrJs.mp4" type="video/mp4" />
+              </video>
+              <figcaption>WearAct 官方演示 · 连续动作中的多服饰试穿与人物外观保持。</figcaption>
+            </figure>
+            <div className="wearact-capabilities">
+              <article><small>01 · CAUSAL STREAMING</small><h4>实时流式生成</h4><p>以分块因果推理持续输出视频，支持实时摄像头试穿和在线换装。</p></article>
+              <article><small>02 · GARMENT INTERACTION</small><h4>无提示服饰交互</h4><p>根据动作与目标服饰结构执行开衣、戴帽等交互，同时抑制服装不支持的动作响应。</p></article>
+              <article><small>03 · LONG-HORIZON CONSISTENCY</small><h4>长时稳定与细节保真</h4><p>通过渐进式流式蒸馏、WearAlign 与事件引导强化学习，兼顾服饰纹理、人物身份和交互质量。</p></article>
+            </div>
+            <figure className="wearact-results">
+              <a href="/assets/wearact-teaser.jpg" target="_blank" rel="noreferrer" aria-label="查看WearAct服饰交互与长时一致性原图"><img src="/assets/wearact-teaser.jpg" width="2200" height="1482" loading="lazy" decoding="async" alt="WearAct开外套、戴帽子的服饰交互，以及接近三分钟视频中的一致性展示" /></a>
+              <figcaption>服饰交互与长时一致性 · 官方论文效果图，点击查看原图。</figcaption>
+            </figure>
+          </article>
+          <details className="related-video-research">
+            <summary>相关研究 · Tunnel Try-on / iTryOn / TryOnCrafter / FashionChameleon</summary>
           <div className="video-goals">
             {videoGoals.map(([number, title, text]) => (
               <article key={number}><span>{number}</span><h3>{title}</h3><p>{text}</p></article>
@@ -436,6 +474,7 @@ export default function Home() {
               </article>
             ))}
           </div>
+          </details>
         </section>
 
         <section className="report-section commercegen" id="commercegen">

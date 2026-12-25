@@ -65,12 +65,12 @@ test("server-renders the Chinese technical homepage", async () => {
   assert.doesNotMatch(html, /Learning to Focus: Cascaded Feature Matching Network for Few-shot Image Recognition/);
   assert.match(html, /Zero-shot Image Editing with Reference Imitation/);
   assert.match(html, /FashionChameleon: Towards Real-Time and Interactive Human-Garment Video Customization/);
-  assert.match(html, /ExpertVerse: A General-Purpose Benchmark for Expert-Level Reasoning in Knowledge-Intensive Visual Synthesis/);
+  assert.doesNotMatch(html, /ExpertVerse|2607\.19341/);
   assert.match(html, /ICML 2026/);
   const publications = html.match(/<ol class="publication-list">([\s\S]*?)<\/ol>/)?.[1] ?? "";
-  assert.equal((publications.match(/Under Review/g) ?? []).length, 2, "Representation Guidance and ExpertVerse are under review");
+  assert.equal((publications.match(/Under Review/g) ?? []).length, 1, "Representation Guidance is under review");
   assert.equal((publications.match(/NeurIPS 2026/g) ?? []).length, 3);
-  assert.equal((publications.match(/<li\b/g) ?? []).length, 25);
+  assert.equal((publications.match(/<li\b/g) ?? []).length, 24);
   const rows = publications.match(/<li\b[^>]*>[\s\S]*?<\/li>/g) ?? [];
   for (const arxiv of ["2605.07915", "2605.15824", "2605.06376"]) {
     const row = rows.find((entry) => entry.includes(`https://arxiv.org/abs/${arxiv}`)) ?? "";
@@ -143,11 +143,11 @@ test("ships the research figures and playable local videos", async () => {
   assert.match(page, /在鲁棒性、真实感、组合灵活性和生成效率之间取得商用级突破/);
   assert.doesNotMatch(page, /取得商用级平衡/);
   assert.ok(
-    page.indexOf("DENOISER: Rethinking the Robustness") > page.indexOf("ExpertVerse: A General-Purpose Benchmark"),
+    page.indexOf("DENOISER: Rethinking the Robustness") > page.indexOf("CPI-Bench: A Comprehensive, Practical and Intelligent Benchmark"),
     "ICIP 论文应在同年份列表中靠后展示",
   );
   assert.ok(
-    page.indexOf("Beyond Static Scenes: Camera-controllable Background Generation") > page.indexOf("ExpertVerse: A General-Purpose Benchmark"),
+    page.indexOf("Beyond Static Scenes: Camera-controllable Background Generation") > page.indexOf("CPI-Bench: A Comprehensive, Practical and Intelligent Benchmark"),
     "ICME 论文应在同年份列表中靠后展示",
   );
   assert.ok(

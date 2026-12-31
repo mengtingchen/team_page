@@ -19,6 +19,34 @@ const scrollSpyScript = `(() => {
     }
   });
 
+  const gallery = document.querySelector('#tryon-gallery .sample-strip');
+  const viewer = document.getElementById('tryon-viewer');
+  const strip = viewer.querySelector('.zoom-strip');
+  const samples = Array.from(gallery.querySelectorAll('button'));
+  samples.forEach((button) => {
+    const image = button.querySelector('svg').cloneNode(true);
+    strip.append(image);
+    button.addEventListener('click', () => {
+      viewer.showModal();
+      image.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'instant' });
+    });
+  });
+  const slide = (direction) => {
+    const step = strip.children[1].getBoundingClientRect().left - strip.children[0].getBoundingClientRect().left;
+    strip.scrollBy({ left: direction * step });
+  };
+  viewer.querySelector('.previous').onclick = () => slide(-1);
+  viewer.querySelector('.next').onclick = () => slide(1);
+  viewer.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      slide(event.key === 'ArrowLeft' ? -1 : 1);
+    }
+  });
+  viewer.addEventListener('click', (event) => {
+    if (event.target === viewer || event.target.closest('.zoom-strip, .close-viewer')) viewer.close();
+  });
+
   const links = Array.from(document.querySelectorAll('.report-rail nav a[href^="#"]'));
   const entries = links.map((link) => {
     const id = decodeURIComponent(link.hash.slice(1));
@@ -323,14 +351,24 @@ export default function Home() {
             </figure>
           </div>
           <figure id="tryon-gallery" aria-label="八位用户的 AI 试穿样例">
-            <a href="/assets/tryon-grid-2x4.png" target="_blank" rel="noreferrer" aria-label="查看八组试穿样例原图">
+            <div className="sample-strip">
               {/* Read the original two rows in order, skipping the white gutters. */}
-              {[6, 1002].flatMap((top) => [0, 662, 1324, 1986].map((left) => (
-                <svg key={`${top}-${left}`} viewBox={`${left} ${top} 656 983`} aria-hidden="true">
-                  <image href="/assets/tryon-grid-2x4.png" width="2642" height="1998" />
-                </svg>
+              {[6, 1002].flatMap((top, row) => [0, 662, 1324, 1986].map((left, column) => (
+                <button key={`${top}-${left}`} type="button" aria-haspopup="dialog" aria-controls="tryon-viewer" aria-label={`放大试穿样例 ${row * 4 + column + 1}`}>
+                  <svg viewBox={`${left} ${top} 656 983`} aria-hidden="true">
+                    <image href="/assets/tryon-grid-2x4.png" width="2642" height="1998" />
+                  </svg>
+                </button>
               )))}
-            </a>
+            </div>
+            <dialog id="tryon-viewer" aria-label="放大查看八组试穿样例">
+              <div className="zoom-strip" />
+              <div className="viewer-controls">
+                <button type="button" className="previous" aria-label="上一张">←</button>
+                <button type="button" className="close-viewer" aria-label="关闭大图">×</button>
+                <button type="button" className="next" aria-label="下一张">→</button>
+              </div>
+            </dialog>
           </figure>
           <div className="business-highlights">
             {businessHighlights.map((item) => (

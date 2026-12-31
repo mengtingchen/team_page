@@ -126,8 +126,17 @@ p { text-wrap: pretty; }
 .report-video.portrait-video video { aspect-ratio: 9/16; }
 .business-grid figcaption b { font-size: 14px; font-weight: 500; color: var(--ink); }
 #tryon-gallery { margin-top: 28px; scroll-margin-top: 28px; overflow-x: auto; scrollbar-width: thin; }
-#tryon-gallery a { display: grid; grid-template-columns: repeat(8, 1fr); gap: clamp(8px, .8vw, 14px); min-width: 896px; cursor: zoom-in; }
-#tryon-gallery svg { width: 100%; aspect-ratio: 656 / 983; overflow: hidden; border-radius: 12px; }
+.sample-strip { display: grid; grid-template-columns: repeat(8, 1fr); gap: clamp(8px, .8vw, 14px); min-width: 896px; }
+.sample-strip button { min-width: 0; cursor: zoom-in; border-radius: 12px; outline-offset: -3px; }
+#tryon-gallery svg { display: block; width: 100%; aspect-ratio: 656 / 983; overflow: hidden; border-radius: 12px; pointer-events: none; }
+html:has(#tryon-viewer[open]) { overflow: hidden; }
+#tryon-viewer { margin: auto; width: min(96vw, 2100px); max-width: none; max-height: 100dvh; background: transparent; border: 0; padding: 0; }
+#tryon-viewer::backdrop { background: #231911cf; backdrop-filter: blur(10px); }
+.zoom-strip { position: relative; display: flex; gap: clamp(8px, 1vw, 18px); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; cursor: zoom-out; }
+.zoom-strip svg { flex: 0 0 min(80vw, 48dvh, 540px); scroll-snap-align: center; }
+.viewer-controls { display: flex; justify-content: center; gap: 16px; padding-block: 20px 6px; }
+.viewer-controls button { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #ffffff60; border-radius: 50%; color: white; font: 22px/1 Arial, sans-serif; }
+.viewer-controls button:hover, .viewer-controls .close-viewer { color: var(--ink); background: var(--paper); }
 .business-highlights { grid-template-columns: repeat(4, 1fr); }
 .business-highlights article > span, .ability-column article > span, .tryon-feature-card header span, .model-showcase header span, .paper-card header span, .video-paper-grid header span, .video-goals span { color: var(--orange); font: italic 20px/1.2 Georgia, serif; }
 .business-cta { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 30px; padding: 18px; background: var(--orange-soft); border-radius: 14px; }

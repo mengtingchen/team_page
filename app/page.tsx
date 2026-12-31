@@ -8,6 +8,17 @@ const sections = [
 ];
 
 const scrollSpyScript = `(() => {
+  const menu = document.querySelector('.mobile-menu');
+  document.addEventListener('click', (event) => {
+    if (menu?.open && !event.target.closest('.mobile-menu summary')) menu.open = false;
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu?.open) {
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    }
+  });
+
   const links = Array.from(document.querySelectorAll('.report-rail nav a[href^="#"]'));
   const entries = links.map((link) => {
     const id = decodeURIComponent(link.hash.slice(1));
@@ -28,12 +39,12 @@ const scrollSpyScript = `(() => {
   const update = () => {
     framePending = false;
     const activationLine = Math.min(260, window.innerHeight * 0.32);
-    let current = entries[0];
+    let current;
     for (const entry of entries) {
       if (entry.section.getBoundingClientRect().top <= activationLine) current = entry;
       else break;
     }
-    activate(current.link);
+    activate(current?.link);
   };
   const requestUpdate = () => {
     if (framePending) return;
@@ -75,6 +86,13 @@ const heroExpertise = [
   ["02", "实时交互视频", "统一能力"],
   ["03", "C 端商用模型", "高效稳定"],
   ["04", "生活消费场景落地", "规模化体验"],
+];
+
+const expertiseIcons = [
+  "M18 5H8a4 4 0 0 0-4 4v14a4 4 0 0 0 4 4h16a4 4 0 0 0 4-4V13 M5 22l7-7 5 5 3-3 7 7 M25 2q0 6-6 6 6 0 6 6 0-6 6-6-6 0-6-6Z M9 10h1",
+  "M4 10a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4Z M22 13l7-4v14l-7-4 M10 13v6m5-8v10",
+  "M16 3 2 10l14 7 14-7Z M2 16l14 7 14-7 M2 22l14 7 14-7",
+  "M6 10h20l2 15a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3Z M11 13V8a5 5 0 1 1 10 0v5 M12 19a4 4 0 0 0 8 0",
 ];
 
 const tryonAbilities = [
@@ -218,7 +236,7 @@ function SectionTitle({ number, title, subtitle }: { number: string; title: stri
     <div className="section-title">
       <b>{number}</b>
       <div><h2>{title}</h2><p>{subtitle}</p></div>
-      <span>AI NATIVE / MULTIMODAL GENERATION</span>
+      <a href="#top" aria-label="返回顶部" title="返回顶部">↑</a>
     </div>
   );
 }
@@ -226,46 +244,55 @@ function SectionTitle({ number, title, subtitle }: { number: string; title: stri
 export default function Home() {
   return (
     <main className="report-shell" id="top">
-      <aside className="report-rail" aria-label="报告目录">
-        <nav>
-          {sections.map(([number, title, , anchor], index) => (
-            <a className={index === 0 ? "is-active" : undefined} aria-current={index === 0 ? "location" : undefined} href={`#${anchor}`} key={number}>
-              <b>{number}</b><span>{title}</span>
-            </a>
-          ))}
-        </nav>
-        <small>TECHNICAL<br />HOMEPAGE</small>
-      </aside>
+      <header className="report-header">
+        <div className="header-inner">
+          <a className="header-brand" href="#top">
+            <img src="/alibaba-favicon.svg" alt="" width="45" height="45" />
+            <strong>淘天集团 · AI原生</strong><span>多模态生成团队</span>
+          </a>
+          <div className="report-rail">
+            <nav aria-label="页面导航">
+              {sections.map(([number, title, , anchor], index) => (
+                <a className={index === 0 ? "is-active" : undefined} href={`#${anchor}`} key={number}>{title}</a>
+              ))}
+            </nav>
+          </div>
+          <a className="join-link" href="#recruitment">加入我们 <span>↗</span></a>
+          <details className="mobile-menu">
+            <summary aria-label="页面导航"><i /><i /></summary>
+            <nav aria-label="章节目录">
+              {sections.map(([number, title, , anchor]) => <a href={`#${anchor}`} key={number}><b>{number}</b>{title}</a>)}
+              <a href="#recruitment"><b>↗</b>加入我们</a>
+            </nav>
+          </details>
+        </div>
+      </header>
 
       <div className="report-page">
-        <header className="report-header">
-          <div className="header-brand"><strong>淘天集团 · AI原生</strong><span>多模态生成团队</span></div>
-          <nav aria-label="页面导航">
-            {sections.map(([number, title, , anchor]) => <a key={number} href={`#${anchor}`}>{number}　{title}</a>)}
-          </nav>
-        </header>
-
         <section className="report-hero" aria-labelledby="hero-title">
           <div className="hero-copy">
             <p className="kicker">AI NATIVE MULTIMODAL GENERATION</p>
             <h1 id="hero-title">泛生活消费场景的实时<br /><em>AIGC 图像与视频生成</em></h1>
-            <i className="orange-rule" />
-            <p className="team-name">淘天集团AI原生多模态生成团队</p>
             <p className="hero-intro">我们是淘天集团 AI 原生多模态生成团队，专注多模态内容理解与生成，以领先算法重塑用户体验、驱动产品创新，赋能 AI 试衣、时尚创意内容与商品智能素材等电商场景。持续攻坚生成算法基础问题，打造高效稳定的 C 端商用级生成模型。</p>
-            <div className="hero-expertise">
-              {heroExpertise.map(([number, title, note]) => (
-                <article key={number}><span>{number}</span><div><b>{title}</b><small>{note}</small></div></article>
-              ))}
-            </div>
-            <div className="hero-promise">
-              <span>RESEARCH → PRODUCT → IMPACT</span>
-              <strong>从生成基础问题，走向真实消费体验</strong>
+            <div className="hero-actions">
+              <a className="explore-link" href="#business">探索团队成果 <span>↓</span></a>
             </div>
           </div>
-          <figure className="hero-figure">
-            <img src="/assets/tryon-grid-2x4.png" alt="AI试衣八位真实用户的两行四列效果展示" />
-          </figure>
+          <div className="hero-art">
+            <img src="/assets/generation-ribbon.svg" width="830" height="570" alt="" />
+            <p className="hero-promise">从生成基础问题，走向真实消费体验</p>
+          </div>
         </section>
+        <div className="hero-expertise">
+          {heroExpertise.map(([number, title, note], index) => (
+            <article key={number}>
+              <svg aria-hidden="true" viewBox="0 0 32 32" width="34" height="34" fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round">
+                <path d={expertiseIcons[index]} />
+              </svg>
+              <div><b>{title}</b><small>{note}</small></div>
+            </article>
+          ))}
+        </div>
 
         <a className="research-announcement" href="#publications">
           <span>RESEARCH UPDATE · 2026.10</span>
@@ -295,6 +322,16 @@ export default function Home() {
               <figcaption><b>用AI试穿陪你一起发现更多可能</b></figcaption>
             </figure>
           </div>
+          <figure id="tryon-gallery" aria-label="八位用户的 AI 试穿样例">
+            <a href="/assets/tryon-grid-2x4.png" target="_blank" rel="noreferrer" aria-label="查看八组试穿样例原图">
+              {/* Read the original two rows in order, skipping the white gutters. */}
+              {[6, 1002].flatMap((top) => [0, 662, 1324, 1986].map((left) => (
+                <svg key={`${top}-${left}`} viewBox={`${left} ${top} 656 983`} aria-hidden="true">
+                  <image href="/assets/tryon-grid-2x4.png" width="2642" height="1998" />
+                </svg>
+              )))}
+            </a>
+          </figure>
           <div className="business-highlights">
             {businessHighlights.map((item) => (
               <article key={item.number}>

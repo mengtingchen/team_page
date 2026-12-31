@@ -62,7 +62,7 @@ for (const assetName of assetNames) {
 }
 
 await copyFile(path.join(root, "public/alibaba-favicon.svg"), path.join(assetsDir, "alibaba-favicon.svg"));
-html = html.replace(/href=["']\/alibaba-favicon\.svg["']/gi, 'href="assets/alibaba-favicon.svg"');
+html = html.replace(/(href|src)=["']\/alibaba-favicon\.svg["']/gi, '$1="assets/alibaba-favicon.svg"');
 html = html.replace(
   "</head>",
   '<meta name="generator" content="Codex GitHub Pages build"><!-- github-pages-static-build --></head>',

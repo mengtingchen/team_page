@@ -28,7 +28,7 @@ test("server-renders the Chinese technical homepage", async () => {
   assert.match(html, /图像生成和编辑/);
   assert.match(html, /实时交互视频/);
   assert.match(html, /从生成基础问题，走向真实消费体验/);
-  assert.doesNotMatch(html, /图 0\.1　八位真实用户、多体型与多样穿搭生成结果/);
+  assert.doesNotMatch(html, /图 0\.1\u3000八位真实用户、多体型与多样穿搭生成结果/);
   assert.match(html, /淘宝业务场景/);
   assert.match(html, /规模化全量上线/);
   assert.match(html, /淘宝 App、千问购物助手、千问 App 多场景全量上线/);
@@ -59,7 +59,7 @@ test("server-renders the Chinese technical homepage", async () => {
     await access(new URL(`../public/assets/${asset}`, import.meta.url));
   }
   assert.ok(html.indexOf('id="commercegen"') < html.indexOf('id="publications"'));
-  assert.ok((html.match(/href="#publications"/g) ?? []).length >= 2, "顶部导航与左侧索引均应包含 06 团队学术论文");
+  assert.ok((html.match(/href="#publications"/g) ?? []).length >= 2, "桌面与移动导航均应包含 06 团队学术论文");
   assert.doesNotMatch(html, /Diversity Transfer Network for Few-shot Learning/);
   assert.doesNotMatch(html, /Structured Random Forest for Label Distribution Learning/);
   assert.doesNotMatch(html, /Learning to Focus: Cascaded Feature Matching Network for Few-shot Image Recognition/);
@@ -243,11 +243,11 @@ test("ships the research figures and playable local videos", async () => {
   assert.match(css, /object-fit:\s*contain/);
   assert.match(css, /body \{[^}]*font-size:\s*14px/s);
   assert.match(css, /\.model-showcase \{[^}]*align-items:\s*stretch/s);
-  assert.match(css, /\.model-showcase figure \{[^}]*display:\s*flex/s);
+  assert.match(css, /\.model-showcase figure[^{]*\{[^}]*display:\s*flex/s);
   assert.match(css, /\.model-showcase img \{[^}]*height:\s*clamp\(440px, 44vw, 660px\)/s);
   assert.match(css, /@media \(max-width:\s*900px\)[\s\S]{0,500}\.business-grid \{\s*grid-template-columns:\s*1fr/);
-  assert.match(css, /\.business-highlights p \{[^}]*font-size:\s*12px/s);
-  assert.match(css, /\.video-paper-summary \{[^}]*font-size:\s*11\.5px/s);
+  assert.match(css, /\.business-highlights p,[^{]*\{[^}]*font-size:\s*14px/s);
+  assert.match(css, /\.video-paper-summary[^{]*\{[^}]*font-size:\s*14px/s);
   assert.equal((page.match(/<video/g) ?? []).length, 6);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
 

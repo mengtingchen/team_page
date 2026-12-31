@@ -417,7 +417,7 @@ export default function Home() {
             <div className="wearact-intro">
               <div>
                 <p className="kicker">WEARACT · STREAMING INTERACTIVE TRY-ON</p>
-                <h3 id="wearact-title">让虚拟服饰，实时回应你的动作</h3>
+                <h3 id="wearact-title">打破虚拟现实壁垒，让虚拟目标实时响应交互意图</h3>
                 <p>WearAct 将视频试穿从外观替换推进到人与服饰的交互：通过因果流式生成，让开外套、戴帽子等动作自然作用于虚拟服装，并保持长时视频中的人物身份与服饰细节。</p>
               </div>
               <a className="wearact-report" href="https://arxiv.org/abs/2612.13700" target="_blank" rel="noreferrer">

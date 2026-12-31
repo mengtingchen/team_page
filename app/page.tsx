@@ -74,7 +74,7 @@ const heroExpertise = [
   ["01", "图像生成和编辑", "内容与意图"],
   ["02", "实时交互视频", "统一能力"],
   ["03", "C 端商用模型", "高效稳定"],
-  ["04", "电商场景落地", "规模化体验"],
+  ["04", "生活消费场景落地", "规模化体验"],
 ];
 
 const tryonAbilities = [
@@ -248,7 +248,7 @@ export default function Home() {
         <section className="report-hero" aria-labelledby="hero-title">
           <div className="hero-copy">
             <p className="kicker">AI NATIVE MULTIMODAL GENERATION</p>
-            <h1 id="hero-title">直面消费者的<br /><em>AIGC 图像与视频生成</em></h1>
+            <h1 id="hero-title">泛生活消费场景的实时<br /><em>AIGC 图像与视频生成</em></h1>
             <i className="orange-rule" />
             <p className="team-name">淘天集团AI原生多模态生成团队</p>
             <p className="hero-intro">我们是淘天集团 AI 原生多模态生成团队，专注多模态内容理解与生成，以领先算法重塑用户体验、驱动产品创新，赋能 AI 试衣、时尚创意内容与商品智能素材等电商场景。持续攻坚生成算法基础问题，打造高效稳定的 C 端商用级生成模型。</p>
@@ -529,7 +529,7 @@ export default function Home() {
         </section>
 
         <footer className="report-footer">
-          <strong>淘</strong><span>淘天集团AI原生多模态生成团队</span><small>直面消费者的 AIGC 图像与视频生成</small>
+          <strong>淘</strong><span>淘天集团AI原生多模态生成团队</span><small>泛生活消费场景的实时 AIGC 图像与视频生成</small>
         </footer>
       </div>
       <script data-scrollspy="true" dangerouslySetInnerHTML={{ __html: scrollSpyScript }} />

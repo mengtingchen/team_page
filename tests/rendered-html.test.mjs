@@ -24,7 +24,7 @@ test("server-renders the Chinese technical homepage", async () => {
   assert.match(html, /data-scrollspy="true"/);
   assert.match(html, /<title>淘天集团AI原生多模态生成团队｜技术与业务成果<\/title>/i);
   assert.match(html, /淘天集团 · AI原生/);
-  assert.match(html, /直面消费者的/);
+  assert.match(html, /泛生活消费场景的实时/);
   assert.match(html, /图像生成和编辑/);
   assert.match(html, /实时交互视频/);
   assert.match(html, /从生成基础问题，走向真实消费体验/);

@@ -188,6 +188,7 @@ const recentPreprints = [
 
 const academicPublications = [
   { year: "2027", venue: "ICLR 2027", title: "CheckDistill: Adaptive Checklist Distillation for Efficient Distributional Reward Modeling in Image Editing", url: "https://arxiv.org/abs/2610.26740" },
+  { year: "2026", venue: "Under Review", title: "Chain-of-World: Video Editing Where the World Follows the Laws of Physics", url: "https://arxiv.org/abs/2612.26047" },
   { year: "2026", venue: "REPORT", title: "WearAct: Streaming, High-Quality and Interactive Video Virtual Try-On", url: "https://arxiv.org/abs/2612.13700" },
   ...recentPreprints,
   { year: "2026", venue: "NeurIPS 2026", title: "What Matters for Diffusion-Friendly Latent Manifold? Prior-Aligned Autoencoders for Latent Diffusion", url: "https://arxiv.org/abs/2605.07915" },
